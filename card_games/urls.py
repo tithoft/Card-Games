@@ -8,4 +8,6 @@ app_name = 'card_games'
 urlpatterns = [
     # Home page
     path('', views.index, name='index'),
+    # Page that shows list of games
+    path('games/', views.games, name='games'),
 ]
