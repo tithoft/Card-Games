@@ -6,8 +6,8 @@ from . import views
 
 app_name = 'card_games'
 urlpatterns = [
-    # Home page
+    # Home page, shows list of games
     path('', views.index, name='index'),
-    # Page that shows list of games
-    path('games/', views.games, name='games'),
+    # Card guess game
+    path('card_guess/', views.card_guess, name='card_guess'),
 ]
