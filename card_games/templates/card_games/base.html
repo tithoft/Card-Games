@@ -4,15 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Card Tricks & Games</title>
+
+  <!-- Tailwind CSS -->
+   <script src="https://cdn.tailwindcss.com"></script>
+
 </head>
 <body>
   <p>
     <a href="{% url 'card_games:index' %}">Home Page</a>
     <a href="{% url 'card_games:card_guess' %}">Card Guess Trick</a>
   </p>
+
+  {% block content %}{% endblock content %}
     
 </body>
 </html>
-
-
-{% block content %}{% endblock content %}
