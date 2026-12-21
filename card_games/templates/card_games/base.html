@@ -9,13 +9,34 @@
    <script src="https://cdn.tailwindcss.com"></script>
 
 </head>
-<body>
-  <p>
-    <a href="{% url 'card_games:index' %}">Home Page</a>
-    <a href="{% url 'card_games:card_guess' %}">Card Guess Trick</a>
-  </p>
 
-  {% block content %}{% endblock content %}
+<body class="min-h-screen bg-gradient-to-br from-green-900 via green-800 to-green-950 text-white">
+
+  <!-- Header -->
+  <header class="bg-green-950 shadow-lg py-6">
+    <h1 class="text-center text-3xl md:text-4xl font-bold">
+      Card Tricks & Games
+    </h1>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-green-700 px-4 py-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-6">
+      <a href="{% url 'card_games:index' %}" class="text-white font-semibold hover:text-yellow-300 transition">
+          Home Page
+      </a>
+      <a href="{% url 'card_games:card_guess' %}" class="text-white font-semibold hover:text-yellow-300 transition">
+          Card Guess Trick
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-10 min-h-screen">
+    <div class="bg-green-700/40 border border-green-400/30 rounded-2xl shadow-xl p-6 md:p-10">
+      {% block content %}{% endblock content %}
+    </div>
+  </main>
     
 </body>
 </html>
