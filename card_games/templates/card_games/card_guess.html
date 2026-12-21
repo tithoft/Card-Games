@@ -2,6 +2,23 @@
 
 {% block content %}
 
-  <p>Card Guessing Game</p>
+  <div class="text-center">
+
+    <h2 class="text-3xl font-bold mb-6">
+      Card Guess Trick
+    </h2>
+
+    <p class="text-xl mb-4">
+      Number of cards in deck: {{ deck_count }}
+    </p>
+
+    <!-- Display Selected Card -->
+    <div class="bg-white text-black rounded-xl shadow-xl w-48 h-64 mx-auto flex flex-col justify-center items-center">
+      <span class="text-3xl font-bold">
+        {{ selected_card.rank }}
+      </span>
+    </div>
+    
+
 
 {% endblock content %}
