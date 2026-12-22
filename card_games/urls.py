@@ -10,4 +10,5 @@ urlpatterns = [
     path('', views.index, name='index'),
     # Card guess game
     path('card_guess/', views.card_guess, name='card_guess'),
+    path('trick_result/', views.trick_result, name='trick_result'),
 ]
