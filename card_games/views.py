@@ -19,10 +19,13 @@ def card_guess(request):
 
     for suit in suits:
         for rank in ranks:
+            filename = f"{rank}_of_{suit}".lower().replace(" ", "_")
+
             card = {
                 'rank': rank,
                 'suit': suit,
-                'value': f'{rank} of {suit}'
+                'value': f'{rank} of {suit}',
+                'image': f'card_games/cards/{filename}.svg'
             }
 
             deck.append(card)

@@ -1,5 +1,7 @@
 {% extends 'card_games/base.html' %}
 
+{% load static %}
+
 {% block content %}
 
   <div class="text-center">
@@ -13,11 +15,15 @@
     </p>
 
     <!-- Display Selected Card -->
-    <div class="bg-white text-black rounded-xl shadow-xl w-48 h-64 mx-auto flex flex-col justify-center items-center">
-      <span class="text-3xl font-bold">
-        {{ selected_card.rank }}
-      </span>
+    <div class="flex justify-center">
+      <div class="bg-white rounded-xl shadow-2xl p-3">
+      
+        <img src="{% static selected_card.image %}" alt="{{ selected_card.value }}" class="w-40 md:w-52 h-auto">
+
+      </div>
+      
     </div>
+
     
 
 
