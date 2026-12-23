@@ -1,0 +1,26 @@
+{% extends 'card_games/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="text-center text-white">
+  
+  <h1 class="text-3xl font-bold mb-4">
+    Your Card Is...
+  </h1>
+
+  <div class="flex justify-center mb-6">
+    <img src="{% static selected_card.image %}" alt="{{ selected_card.value }}" class="w-48 md:w-64 h-auto rounded-xl shadow-2xl">
+  </div>
+
+  <h2 class="text-2xl font-bold mb-6">
+    {{ selected_card.value }}!
+  </h2>
+
+  <a href="{% url 'card_games:card_guess' %}?new=1" class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-lg">
+    Play Again
+  </a>
+
+</div>
+
+{% endblock content %}

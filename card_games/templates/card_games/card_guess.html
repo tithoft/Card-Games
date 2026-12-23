@@ -10,21 +10,39 @@
       Card Guess Trick
     </h2>
 
-    <p class="text-xl mb-4">
-      Number of cards in deck: {{ deck_count }}
+    <p class="text-white text-center mb-2">
+      Round {{ round_number }} of 4
     </p>
 
-    <!-- Display Selected Card -->
-    <div class="flex justify-center">
-      <div class="bg-white rounded-xl shadow-2xl p-3">
-      
-        <img src="{% static selected_card.image %}" alt="{{ selected_card.value }}" class="w-40 md:w-52 h-auto">
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-3 gap-3">
+        {% for stack in stacks %}
+          <button
+            type="submit"
+            name="column"
+            value="{{ forloop.counter0 }}"
+            class="bg-green-800 hover:bg-green-600 rounded-lg p-2"
+          >
+
+            <h2 class="text-white font-bold text-center mb-3">
+              Column {{ forloop.counter }}
+            </h2>
+
+            {% for card in stack %}
+              <div class="flex justify-center mb-2">
+                <img src="{% static card.image %}" alt="{{ card.value }}" class="w-full max-w-24 h-auto rounded shadow">
+              </div>
+           {% endfor %}
+
+            <span class="text-white font-bold block text-center mt-2">
+            Choose this column
+            </span>
+          </button>
+        {% endfor %}
 
       </div>
-      
-    </div>
-
-    
-
+    </form>
 
 {% endblock content %}
