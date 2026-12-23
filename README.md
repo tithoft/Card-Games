@@ -21,7 +21,6 @@ The first game is the classic 21 Card Magic Trick, where players select a card, 
 - Django
 - HTML5
 - Tailwind CSS
-- JavaScript (if applicable)
 
 ## Installation
 
@@ -76,14 +75,29 @@ http://127.0.0.1:8000/
 
 ## Project Structure
 
+```text
 Card-Games/
 ├── card_games/
+│   ├── migrations/
 │   ├── static/
+│   │   └── card_games/
+│   │       └── cards/
 │   ├── templates/
-│   ├── views.py
+│   │   └── card_games/
+│   │       ├── base.html
+│   │       ├── index.html
+│   │       ├── card_guess.html
+│   │       └── trick_result.html
+│   ├── urls.py
+│   └── views.py
+├── card_games_project/
+│   ├── settings.py
 │   └── urls.py
 ├── manage.py
-└── README.md
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## Future Improvements
 
